@@ -1,0 +1,34 @@
+{
+  "subscribe": {
+    "banner": "🔔 Subscribe to Shore Guesthouse — get exclusive offers and news first!",
+    "accept": "Subscribe",
+    "decline": "Not now",
+    "toast": "🎉 Thank you for joining!"
+  },
+  "adModal": {
+    "label": "Ad",
+    "title": "Summer 2026 in Santorini",
+    "desc": "Book now and get 15% off your stay. Limited offer!",
+    "btnLearn": "Learn more"
+  },
+  "stickyAd": {
+    "badge": "Special offer",
+    "title": "Early booking — 15% off",
+    "desc": "Book before 30 June and save on your dream getaway.",
+    "btn": "Get promo code"
+  },
+  "promoModal": {
+    "icon": "🎉",
+    "title": "Your promo code is ready!",
+    "desc": "Use this code when booking for <strong>15% off</strong> your stay.",
+    "hint": "Click the code to copy",
+    "btn": "Go to booking →"
+  },
+  "summerModal": {
+    "icon": "🌊✨",
+    "title": "A secret promo code awaits!",
+    "desc": "We have a <strong>special offer</strong> — <strong>15% off</strong> your stay.<br><br>Scroll down to find the <em>Special offer</em> block. 🎁",
+    "btn1": "Got it!",
+    "btn2": "Subscribe to deals 🔔"
+  }
+}

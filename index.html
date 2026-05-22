@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -20,7 +20,7 @@
         </label>
 
         <div class="search-container">
-            <input type="text" class="search-input" placeholder="Пошук...">
+            <input type="text" class="search-input" placeholder="Search...">
             <button class="search-btn">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     viewBox="0 0 16 16">
@@ -33,7 +33,7 @@
         <nav class="main-nav">
             <ul class="nav-header">
                 <li class="nav-item has-submenu">
-                    <a class="nav-link">Gallery</a>
+                    <a class="nav-link" href="gallery.html">Gallery</a>
                     <ul class="submenu">
                         <li><a href="#Bedrooms">Bedrooms</a></li>
                         <li><a href="#Terraces">Terraces</a></li>
@@ -44,10 +44,14 @@
                 <li class="nav-item has-submenu">
                     <a class="nav-link" href="#">Information</a>
                     <ul class="submenu">
-                        <li><a href="#">About Us</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="news.html">News</a></li>
                         <li><a href="#Guest Reviews">Reviews</a></li>
                         <li><a href="#Contacts">Contacts</a></li>
                     </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="charts.html">Statistics</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" id="bookNowBtn" href="#">Book now</a>
@@ -55,50 +59,105 @@
             </ul>
         </nav>
 
-        <a href="#authModal" class="sign-in-btn">Sign In</a>
+        <button type="button" class="cart-open-btn header-cart" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102z"/>
+            </svg>
+            <span class="cart-badge hidden">0</span>
+        </button>
+
+        <a href="#authModal" class="sign-in-btn" data-open-auth="login">Sign In</a>
     </header>
 
-    <!-- AUTH MODAL -->
-    <div class="modal" id="authModal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <a href="#" class="close-modal">&times;</a>
-            <h2>Sign In</h2>
-            <form class="auth-form" action="#" method="post">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="your@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="submit-btn">Log In</button>
-                <p class="form-footer">Don't have an account? <a href="#">Sign up</a></p>
-            </form>
+    <!-- AUTH MODAL (Lab #4) -->
+    <div id="authModal" class="modal-overlay-custom auth-modal-wrap">
+        <div class="cart-modal-inner auth-modal-inner">
+            <button type="button" id="authClose" class="modal-close-btn">&times;</button>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="login">Sign In</button>
+                <button type="button" class="auth-tab" data-tab="register">Register</button>
+            </div>
+            <div id="auth-panel-login">
+                <p id="auth-msg-login" class="auth-message" hidden></p>
+                <form id="auth-form-login" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="login-username">Username or email <span class="req">*</span></label>
+                        <input type="text" id="login-username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password <span class="req">*</span></label>
+                        <input type="password" id="login-password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="submit-btn">Log In</button>
+                    <p class="form-footer">No account? <a href="#" id="link-to-register">Register</a></p>
+                </form>
+            </div>
+            <div id="auth-panel-register" style="display:none">
+                <p id="auth-msg-register" class="auth-message" hidden></p>
+                <form id="auth-form-register" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="reg-username">Username <span class="req">*</span></label>
+                        <input type="text" id="reg-username" required>
+                        <span id="err-reg-username" class="field-error" hidden></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email <span class="req">*</span></label>
+                        <input type="email" id="reg-email" required>
+                        <span id="err-reg-email" class="field-error" hidden></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-name">Full name <span class="req">*</span></label>
+                        <input type="text" id="reg-name" required>
+                        <span id="err-reg-name" class="field-error" hidden></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Phone</label>
+                        <input type="tel" id="reg-phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password <span class="req">*</span></label>
+                        <input type="password" id="reg-password" required>
+                        <span class="field-hint">Min 8 chars, upper & lower case, one number</span>
+                        <span id="err-reg-password" class="field-error" hidden></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password2">Repeat password <span class="req">*</span></label>
+                        <input type="password" id="reg-password2" required>
+                        <span id="err-reg-password2" class="field-error" hidden></span>
+                    </div>
+                    <button type="submit" class="submit-btn">Create account</button>
+                    <p class="form-footer">Have an account? <a href="#" id="link-to-login">Sign in</a></p>
+                </form>
+            </div>
         </div>
     </div>
 
     <!-- BOOKING MODAL -->
-    <div id="bookingModal" class="modal-overlay-custom" style="
-        position:fixed; inset:0; z-index:3000;
-        background:rgba(0,0,0,0.5);
-        display:flex; align-items:center; justify-content:center;
-        opacity:0; pointer-events:none;
-        transition:opacity 0.3s ease;">
-        <div style="
-            background:#fff; border-radius:10px;
-            padding:40px; width:90%; max-width:460px;
-            position:relative; max-height:90vh; overflow-y:auto;
-            animation:slideUp 0.3s ease;">
+    <div id="bookingModal" class="modal-overlay-custom">
+        <div class="cart-modal-inner booking-modal-inner">
 
-            <button id="bookingClose" style="
-                position:absolute; top:14px; right:18px;
-                background:none; border:none; font-size:28px;
-                color:#888; cursor:pointer; line-height:1;">&times;</button>
+            <button id="bookingClose" class="modal-close-btn" type="button">&times;</button>
+
+            <!-- STEP 0: House -->
+            <div id="step-house">
+                <h2>Choose a house</h2>
+                <p class="booking-subtitle">Our family rents two homes in Santorini</p>
+                <div class="house-pick-grid">
+                    <button type="button" class="house-pick-card" data-house-select="caldera">
+                        <img src="images/terrace.svg" alt="Caldera View Suite">
+                        <strong>Caldera View Suite</strong>
+                        <span>€95 / night · up to 4 guests</span>
+                    </button>
+                    <button type="button" class="house-pick-card" data-house-select="aegean">
+                        <img src="images/house.svg" alt="Aegean Blue Cottage">
+                        <strong>Aegean Blue Cottage</strong>
+                        <span>€79 / night · up to 3 guests</span>
+                    </button>
+                </div>
+            </div>
 
             <!-- STEP 1: Calendar -->
-            <div id="step-calendar">
+            <div id="step-calendar" style="display:none;">
                 <h2 style="font-size:24px; margin-bottom:6px;">Book Your Stay</h2>
                 <p class="booking-subtitle" id="cal-subtitle">Select your dates</p>
                 <div class="calendar-header">
@@ -116,67 +175,21 @@
                     disabled>Continue</button>
             </div>
 
-            <!-- STEP 2: Form -->
-            <div id="step-form" style="display:none;">
-                <h2 style="font-size:24px; margin-bottom:6px;">Your Details</h2>
+            <!-- STEP 2: Add to cart -->
+            <div id="step-cart-add" style="display:none;">
+                <h2>Add to cart</h2>
                 <p class="booking-subtitle" id="booking-dates-summary"></p>
-                <div class="form-group">
-                    <label for="b-name">Full Name</label>
-                    <input type="text" id="b-name" placeholder="John Doe">
-                </div>
-                <div class="form-group">
-                    <label for="b-phone">Phone Number</label>
-                    <input type="tel" id="b-phone" placeholder="+380 67 123 4567">
-                </div>
-                <div class="form-group">
-                    <label for="b-email">Email</label>
-                    <input type="email" id="b-email" placeholder="your@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="b-guests">Number of Guests</label>
-                    <input type="number" id="b-guests" placeholder="2" min="1" max="10">
-                </div>
-                <div class="form-group">
-                    <label for="b-promo">Promo Code <span
-                            style="color:#aaa; font-weight:400; font-size:12px;">(optional)</span></label>
-                    <div style="position:relative;">
-                        <input type="text" id="b-promo" placeholder="SHORE-XXXX"
-                            style="text-transform:uppercase; letter-spacing:2px; padding-right:80px;">
-                        <span id="promo-status" style="
-                            position:absolute; right:12px; top:50%;
-                            transform:translateY(-50%);
-                            font-size:12px; font-weight:600;"></span>
-                    </div>
-                </div>
-                <button class="submit-btn" type="button" onclick="submitBooking()">Confirm Booking</button>
+                <p class="booking-price-line" id="booking-price-summary"></p>
+                <button class="submit-btn" type="button" onclick="addBookingToCart()">Add to cart</button>
                 <p class="form-footer"><a href="#" onclick="backToCalendar(); return false;">← Change dates</a></p>
-            </div>
-
-            <!-- STEP 3: Success -->
-            <div id="step-success" style="display:none; text-align:center; padding:20px 0;">
-                <div class="success-icon">✓</div>
-                <h2>Booked!</h2>
-                <p class="booking-subtitle" id="success-summary"></p>
             </div>
         </div>
     </div>
 
     <!-- PROMO MODAL -->
-    <div id="promoModal" style="
-        position:fixed; inset:0; z-index:9999;
-        background:rgba(0,0,0,0.55);
-        display:flex; align-items:center; justify-content:center;
-        opacity:0; pointer-events:none;
-        transition:opacity 0.3s ease;">
-        <div style="
-            background:#fff; border-radius:14px;
-            padding:40px 36px; max-width:420px; width:90%;
-            text-align:center; position:relative;
-            box-shadow:0 20px 60px rgba(0,0,0,0.25);">
-            <button onclick="closePromoModal()" style="
-                position:absolute; top:12px; right:16px;
-                background:none; border:none; font-size:24px;
-                color:#aaa; cursor:pointer;">&times;</button>
+    <div id="promoModal" class="modal-overlay-custom promo-modal-wrap">
+        <div class="promo-modal-box">
+            <button type="button" class="modal-close-btn" onclick="closePromoModal()">&times;</button>
             <div id="promo-modal-icon" style="font-size:40px; margin-bottom:12px;"></div>
             <h3 id="promo-modal-title" style="font-size:22px; color:#1a1a2e; margin-bottom:10px;"></h3>
             <p id="promo-modal-desc" style="font-size:14px; color:#666; margin-bottom:20px; line-height:1.6;"></p>
@@ -186,12 +199,10 @@
                 padding:16px 24px; border-radius:10px;
                 border:2px dashed #ccc; margin-bottom:16px;
                 cursor:pointer; transition:background 0.2s;" onclick="copyPromo(this)"
-                title="Натисніть щоб скопіювати"></div>
+                title="Click to copy"></div>
             <p id="promo-modal-hint" style="font-size:12px; color:#aaa; margin-bottom:24px;"></p>
-            <!-- Email field in promo modal -->
             <div style="margin-bottom:16px; text-align:left;">
-                <label style="font-size:12px; color:#888; display:block; margin-bottom:6px;">Email для підтвердження
-                    (необов'язково)</label>
+                <label style="font-size:12px; color:#888; display:block; margin-bottom:6px;">Confirmation email (optional)</label>
                 <input type="email" id="promo-email" placeholder="your@email.com" style="
                     width:100%; padding:10px 14px;
                     border:2px solid #ddd; border-radius:8px;
@@ -207,21 +218,9 @@
     </div>
 
     <!-- SUMMER AD MODAL -->
-    <div id="summerAdModal" style="
-        position:fixed; inset:0; z-index:9999;
-        background:rgba(0,0,0,0.55);
-        display:flex; align-items:center; justify-content:center;
-        opacity:0; pointer-events:none;
-        transition:opacity 0.3s ease;">
-        <div style="
-            background:#fff; border-radius:14px;
-            padding:40px 36px; max-width:460px; width:90%;
-            text-align:center; position:relative;
-            box-shadow:0 20px 60px rgba(0,0,0,0.25);">
-            <button onclick="closeSummerModal()" style="
-                position:absolute; top:12px; right:16px;
-                background:none; border:none; font-size:24px;
-                color:#aaa; cursor:pointer;">&times;</button>
+    <div id="summerAdModal" class="modal-overlay-custom promo-modal-wrap">
+        <div class="promo-modal-box promo-modal-box--wide">
+            <button type="button" class="modal-close-btn" onclick="closeSummerModal()">&times;</button>
             <div id="summer-modal-icon" style="font-size:44px; margin-bottom:14px;"></div>
             <h3 id="summer-modal-title" style="font-size:22px; color:#1a1a2e; margin-bottom:12px; line-height:1.4;">
             </h3>
@@ -240,22 +239,9 @@
     </div>
 
     <!-- FOOTER INFO MODAL (Gifts / Reservations / Returns) -->
-    <div id="footerInfoModal" style="
-        position:fixed; inset:0; z-index:9999;
-        background:rgba(0,0,0,0.55);
-        display:flex; align-items:center; justify-content:center;
-        opacity:0; pointer-events:none;
-        transition:opacity 0.3s ease;">
-        <div style="
-            background:#fff; border-radius:14px;
-            padding:40px 36px; max-width:500px; width:92%;
-            position:relative;
-            box-shadow:0 20px 60px rgba(0,0,0,0.25);
-            max-height:85vh; overflow-y:auto;">
-            <button onclick="closeFooterModal()" style="
-                position:absolute; top:12px; right:16px;
-                background:none; border:none; font-size:24px;
-                color:#aaa; cursor:pointer; z-index:1;">&times;</button>
+    <div id="footerInfoModal" class="modal-overlay-custom">
+        <div class="cart-modal-inner footer-modal-inner">
+            <button type="button" class="modal-close-btn" onclick="closeFooterModal()">&times;</button>
             <div id="footer-modal-icon" style="font-size:40px; margin-bottom:12px;"></div>
             <h3 id="footer-modal-title" style="font-size:22px; color:#1a1a2e; margin-bottom:16px;"></h3>
             <div id="footer-modal-body" style="font-size:15px; color:#444; line-height:1.7;"></div>
@@ -281,8 +267,8 @@
             <p id="ad-modal-desc"></p>
             <a href="#" class="ad-modal-cta" id="adModalLearnBtn"></a>
             <div class="ad-close-row">
-                <span class="ad-countdown-label">Закрити через <strong id="adCountdown">5</strong> сек…</span>
-                <button id="adCloseBtn" aria-label="Закрити рекламу">Закрити</button>
+                <span class="ad-countdown-label">Close in <strong id="adCountdown">5</strong> sec…</span>
+                <button id="adCloseBtn" aria-label="Close ad">Close</button>
             </div>
         </div>
     </div>
@@ -291,7 +277,77 @@
         <h1 class="animate-fade-in">Where Comfort and Charm Meet the Aegean</h1>
     </section>
 
+    <!-- CART MODAL -->
+    <div id="cartModal" class="modal-overlay-custom cart-modal-wrap">
+        <div class="cart-modal-inner">
+            <button id="cartClose" class="modal-close-btn" type="button">&times;</button>
+
+            <div id="cart-step-list">
+                <h2>Cart</h2>
+                <p class="booking-subtitle">Review your selected stay dates</p>
+                <div id="cart-items-list" class="cart-items-list"></div>
+                <div class="cart-footer-row">
+                    <span>Total:</span>
+                    <strong id="cart-total-price">€0</strong>
+                </div>
+                <button type="button" class="submit-btn" id="cart-submit-btn">Submit order</button>
+                <button type="button" class="cart-link-btn" id="cart-continue-shopping">Continue browsing</button>
+            </div>
+
+            <div id="cart-step-contact" style="display:none;">
+                <h2>Your details</h2>
+                <p class="booking-subtitle">We will contact you after you submit</p>
+                <p id="cart-form-error" class="cart-form-error" role="alert" hidden></p>
+                <div class="form-group">
+                    <label for="cart-name">Name</label>
+                    <input type="text" id="cart-name" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="cart-phone">Phone</label>
+                    <input type="tel" id="cart-phone" placeholder="+30 228 123 4567">
+                </div>
+                <div class="form-group">
+                    <label for="cart-email">Email</label>
+                    <input type="email" id="cart-email" placeholder="name@example.com">
+                </div>
+                <button type="button" class="submit-btn" id="cart-confirm-btn">Confirm order</button>
+                <p class="form-footer"><a href="#" id="cart-back-btn">← Back to cart</a></p>
+            </div>
+
+            <div id="cart-step-success" style="display:none; text-align:center;">
+                <div class="success-icon">✓</div>
+                <h2>Order received!</h2>
+                <p class="booking-subtitle" id="cart-success-text"></p>
+            </div>
+        </div>
+    </div>
+
     <main>
+        <section class="houses-section" id="houses">
+            <h2>Our houses</h2>
+            <p class="houses-intro">The Shore family rents two cozy homes in Santorini — pick the one that suits you.</p>
+            <div class="houses-grid">
+                <article class="house-card">
+                    <img src="images/terrace.svg" alt="Caldera View Suite">
+                    <div class="house-card-body">
+                        <h3>Caldera View Suite</h3>
+                        <p class="house-price">€95 <span>/ night</span></p>
+                        <p>Panoramic views, terrace, 2 bedrooms · up to 4 guests</p>
+                        <button type="button" class="book-btn house-book-btn" data-house-book="caldera">Book now</button>
+                    </div>
+                </article>
+                <article class="house-card">
+                    <img src="images/house.svg" alt="Aegean Blue Cottage">
+                    <div class="house-card-body">
+                        <h3>Aegean Blue Cottage</h3>
+                        <p class="house-price">€79 <span>/ night</span></p>
+                        <p>Sea-side cottage with private courtyard · up to 3 guests</p>
+                        <button type="button" class="book-btn house-book-btn" data-house-book="aegean">Book now</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section class="gallery-section">
             <h2 class="animate-slide-in">Gallery</h2>
             <h3 class="animate-slide-in">Experience Shore Guesthouse.</h3>
@@ -322,8 +378,8 @@
 
         <section class="about">
             <h2>About</h2>
-            <p>Tucked into the rugged cliffs of Santorini, the Shore Guesthouse offers a retreat with uninterrupted
-                views of the caldera.</p>
+            <p>Tucked into the rugged cliffs of Santorini, our family rents two guesthouses with uninterrupted
+                views of the caldera and the Aegean Sea.</p>
             <p><a href="about.html" class="read-story">Read our story</a> to learn the history behind Shore Guesthouse
                 and the beauty of Santorini.</p>
         </section>
@@ -358,8 +414,8 @@
                 <h3>Summer 2025 Dates Available</h3>
                 <button class="book-btn" id="bookBtnSection">Book now</button>
             </div>
-            <div id="stickyAd" aria-label="Рекламний блок">
-                <button class="sticky-ad-close" id="stickyAdClose" aria-label="Закрити">&times;</button>
+            <div id="stickyAd" aria-label="Promotional offer">
+                <button class="sticky-ad-close" id="stickyAdClose" aria-label="Close">&times;</button>
                 <p class="sticky-ad-badge" id="sticky-ad-badge"></p>
                 <h4 id="sticky-ad-title"></h4>
                 <p id="sticky-ad-desc"></p>
@@ -371,7 +427,7 @@
     <footer class="footer">
         <div class="footer__grid">
             <div class="footer__brand">
-                <h2>Shore Guesthouse</h2>
+                <h2><a href="index.html" class="footer-logo-link">Shore Guesthouse</a></h2>
                 <div class="divider"></div>
                 <p>info@shoreguesthouse.com.ua</p>
                 <p>+38 067 121 89</p>
@@ -379,16 +435,18 @@
             <div class="footer__col" id="Contacts">
                 <h4>Information</h4>
                 <ul>
-                    <li><a href="#">About us</a></li>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="charts.html">Statistics</a></li>
                     <li><a href="#Guest Reviews">Reviews</a></li>
                 </ul>
             </div>
             <div class="footer__col">
                 <h4>Services</h4>
                 <ul>
-                    <li><a href="#" onclick="openFooterModal('gifts'); return false;">Gifts &amp; promotions</a></li>
-                    <li><a href="#" onclick="openFooterModal('reservations'); return false;">Reservations</a></li>
-                    <li><a href="#" onclick="openFooterModal('returns'); return false;">Returns</a></li>
+                    <li><a href="#" data-footer-modal="gifts">Gifts &amp; promotions</a></li>
+                    <li><a href="#" data-footer-modal="reservations">Reservations</a></li>
+                    <li><a href="#" data-footer-modal="returns">Returns</a></li>
                 </ul>
             </div>
             <div class="footer__col">
@@ -420,6 +478,10 @@
         </div>
     </footer>
 
+    <script src="api.js"></script>
+    <script src="site.js"></script>
+    <script src="cart.js"></script>
+    <script src="auth.js"></script>
     <script src="main.js"></script>
 </body>
 

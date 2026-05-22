@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gallery – Shore Guesthouse</title>
+    <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/gallery.css" />
 </head>
 
@@ -20,7 +21,7 @@
         </label>
 
         <div class="search-container">
-            <input type="text" class="search-input" placeholder="Пошук...">
+            <input type="text" class="search-input" placeholder="Search...">
             <button class="search-btn">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     viewBox="0 0 16 16">
@@ -35,29 +36,30 @@
                 <li class="nav-item has-submenu">
                     <a class="nav-link" href="gallery.html">Gallery</a>
                     <ul class="submenu">
-                        <li><a href="#">Bedrooms</a></li>
-                        <li><a href="#">Terraces</a></li>
-                        <li><a href="#">Sea View</a></li>
-                        <li><a href="#">Common Spaces</a></li>
+                        <li><a href="index.html#Bedrooms">Bedrooms</a></li>
+                        <li><a href="index.html#Terraces">Terraces</a></li>
+                        <li><a href="index.html#Pools">Sea View</a></li>
                     </ul>
                 </li>
                 <li class="nav-item has-submenu">
                     <a class="nav-link" href="#">Information</a>
                     <ul class="submenu">
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Reviews</a></li>
-                        <li><a href="#">Contacts</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="index.html#Guest Reviews">Reviews</a></li>
                     </ul>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Book now</a>
-                </li>
-                <li class="nav-item auth-item">
-                    <a href="#authModal" class="sign-in-btn">Sign In</a>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="charts.html">Statistics</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#bookNowBtn">Book now</a></li>
             </ul>
         </nav>
-        </div>
+        <button type="button" class="cart-open-btn header-cart" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102z"/>
+            </svg>
+            <span class="cart-badge hidden">0</span>
+        </button>
+        <a href="index.html#authModal" class="sign-in-btn">Sign In</a>
     </header>
     <div class="modal" id="authModal">
         <div class="modal-overlay"></div>
@@ -147,33 +149,67 @@
         <div class="cta-banner-content">
             <p class="cta-banner-label">Plan Shore Guesthouse</p>
             <h2 class="cta-banner-title">Summer 2025 Dates Available</h2>
-            <a href="#" class="btn-book">Book now</a>
+            <a href="index.html#houses" class="btn-book">Book now</a>
         </div>
     </div>
 
-    <footer>
-        <div class="footer-top">
-            <div>
-                <p class="footer-brand">Shore Guesthouse</p>
-                <div class="footer-info">
-                    <p>© 2025 All Rights Reserved</p>
-                    <p><a href="mailto:info@shore.com">info@shore.com</a></p>
-                    <p>(406) 555-4587</p>
-                </div>
+    <footer class="footer">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <h2><a href="index.html" class="footer-logo-link">Shore Guesthouse</a></h2>
+                <div class="divider"></div>
+                <p>info@shoreguesthouse.com</p>
+            </div>
+            <div class="footer__col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="charts.html">Statistics</a></li>
+                    <li><a href="index.html#Guest Reviews">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#" data-footer-modal="gifts">Gifts & promotions</a></li>
+                    <li><a href="index.html#houses">Reservations</a></li>
+                    <li><a href="#" data-footer-modal="returns">Returns</a></li>
+                </ul>
             </div>
         </div>
-        <hr class="footer-divider" />
-        <div class="footer-bottom">
-            <span></span>
-            <div class="social-icons">
-                <a href="#" title="Facebook">F</a>
-                <a href="#" title="Instagram">In</a>
-                <a href="#" title="TikTok">TT</a>
-                <a href="#" title="YouTube">YT</a>
-            </div>
-        </div>
+        <div class="footer__bottom"><p>© 2025 Shore Guesthouse. All rights reserved.</p></div>
     </footer>
 
+    <div id="cartModal" class="modal-overlay-custom cart-modal-wrap">
+        <div class="cart-modal-inner">
+            <button id="cartClose" class="modal-close-btn" type="button">&times;</button>
+            <div id="cart-step-list">
+                <h2>Cart</h2>
+                <div id="cart-items-list" class="cart-items-list"></div>
+                <div class="cart-footer-row"><span>Total:</span><strong id="cart-total-price">€0</strong></div>
+                <button type="button" class="submit-btn" id="cart-submit-btn">Submit order</button>
+            </div>
+            <div id="cart-step-contact" style="display:none;">
+                <h2>Your details</h2>
+                <p id="cart-form-error" class="cart-form-error" role="alert" hidden></p>
+                <div class="form-group"><label for="cart-name">Name</label><input type="text" id="cart-name"></div>
+                <div class="form-group"><label for="cart-phone">Phone</label><input type="tel" id="cart-phone"></div>
+                <div class="form-group"><label for="cart-email">Email</label><input type="email" id="cart-email" placeholder="name@example.com"></div>
+                <button type="button" class="submit-btn" id="cart-confirm-btn">Confirm order</button>
+                <p class="form-footer"><a href="#" id="cart-back-btn">← Back to cart</a></p>
+            </div>
+            <div id="cart-step-success" style="display:none; text-align:center;">
+                <div class="success-icon">✓</div>
+                <p id="cart-success-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="site.js"></script>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
     <script>
         const slides = [
             { src: 'images/bedroom.svg', caption: 'Explore the winding and charming streets' },

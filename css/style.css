@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -9,9 +11,17 @@ html {
 }
 
 body {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #333;
     line-height: 1.6;
     overflow-x: hidden;
+}
+
+h1, h2, h3, .logo, .hero h1, .dates-section h3,
+.gallery-section h3, .houses-section h2, .page-heading,
+.cart-modal-inner h2, .booking-modal-inner h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
 }
 
 ul {
@@ -28,6 +38,11 @@ header {
     width: 100%;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    min-height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #e8e8ec;
+    z-index: 100;
 }
 
 .logo {
@@ -703,8 +718,8 @@ header {
 .hero::before {
     content: "";
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
 }
 
 .hero h1 {
@@ -911,6 +926,459 @@ header {
     font-weight: 500;
 }
 
+/* ─── HOUSES ──────────────────────────────────────────────────────────────── */
+.houses-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 40px 50px;
+}
+
+.houses-section h2 {
+    font-size: 20px;
+    font-weight: normal;
+    color: #000;
+}
+
+.houses-intro {
+    font-size: 18px;
+    color: #555;
+    margin: 12px 0 40px;
+    max-width: 640px;
+}
+
+.houses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.house-card {
+    border: 1px solid #e4e4ea;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.house-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+}
+
+.house-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.house-card-body {
+    padding: 24px 28px 28px;
+}
+
+.house-card-body h3 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.house-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.house-price span {
+    font-size: 14px;
+    font-weight: 400;
+    color: #888;
+}
+
+.house-card-body p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 18px;
+}
+
+.house-book-btn {
+    font-size: 16px;
+    padding: 12px 28px;
+}
+
+/* ─── CART ────────────────────────────────────────────────────────────────── */
+.header-cart {
+    position: relative;
+    background: none;
+    border: 2px solid #333;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 12px;
+    color: #333;
+    flex-shrink: 0;
+}
+
+.header-cart:hover {
+    background: #f0f0f0;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #c0392b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+.cart-badge.hidden {
+    display: none;
+}
+
+.modal-overlay-custom,
+.cart-modal-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay-custom.is-open,
+.auth-modal-wrap.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cart-modal-inner,
+#bookingModal > div {
+    background: #fff;
+    border-radius: 12px;
+    padding: 36px 32px;
+    width: 92%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.cart-items-list {
+    margin: 16px 0;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.cart-item-dates,
+.cart-item-unit {
+    font-size: 12px;
+    color: #888;
+}
+
+.cart-item-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.qty-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.qty-btn:hover {
+    background: #f0f0f0;
+}
+
+.cart-remove {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.cart-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    margin: 16px 0 20px;
+    padding-top: 12px;
+    border-top: 2px solid #eee;
+}
+
+.cart-empty {
+    color: #888;
+    text-align: center;
+    padding: 24px 0;
+}
+
+.cart-link-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: transparent;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cart-link-btn:hover {
+    border-color: #333;
+}
+
+.cart-form-error {
+    color: #c0392b;
+    background: #fff5f5;
+    border: 1px solid #f5c6c6;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.cart-form-error[hidden] {
+    display: none;
+}
+
+.cart-modal-inner h2,
+.booking-modal-inner h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+}
+
+.form-group input:invalid:not(:placeholder-shown) {
+    border-color: #e74c3c;
+}
+
+/* ─── AUTH MODAL (Lab #4) ─────────────────────────────────────────────────── */
+.auth-modal-wrap {
+    z-index: 3500;
+}
+
+.auth-modal-wrap.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.auth-modal-inner {
+    max-width: 440px;
+}
+
+.promo-modal-wrap {
+    z-index: 4000;
+}
+
+.promo-modal-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 40px 36px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.promo-modal-box--wide {
+    max-width: 460px;
+}
+
+.footer-modal-inner {
+    max-width: 500px;
+    max-height: 85vh;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e8e8ec;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.auth-tab.active {
+    border-color: #1a1a2e;
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.auth-message {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.auth-message--error {
+    background: #fff5f5;
+    color: #c0392b;
+    border: 1px solid #f5c6c6;
+}
+
+.auth-message--success {
+    background: #e8f5e9;
+    color: #2d6a4f;
+    border: 1px solid #c8e6c9;
+}
+
+.field-error {
+    display: block;
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.field-error[hidden],
+.auth-message[hidden] {
+    display: none;
+}
+
+.field-hint {
+    font-size: 11px;
+    color: #999;
+    display: block;
+    margin-top: 4px;
+}
+
+.req {
+    color: #c0392b;
+}
+
+.footer__brand h2 a,
+.footer-logo-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer__brand h2 a:hover {
+    opacity: 0.85;
+}
+
+.house-pick-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.house-pick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.house-pick-card:hover {
+    border-color: #1a1a2e;
+    background: #f9f9fb;
+}
+
+.house-pick-card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.house-pick-card strong {
+    font-size: 15px;
+}
+
+.house-pick-card span {
+    font-size: 13px;
+    color: #666;
+}
+
+.booking-price-line {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 20px;
+}
+
+.logo a {
+    color: inherit;
+}
+
 /* ─── DATES SECTION ───────────────────────────────────────────────────────── */
 .dates-section {
     position: relative;
@@ -920,10 +1388,10 @@ header {
     background-position: center;
     color: white;
     text-align: left;
-    padding: 60px 60px;
-    min-height: 100px;
+    padding: 80px 60px;
+    min-height: 420px;
     display: flex;
-    height: 80vh;
+    align-items: flex-end;
 }
 
 .dates-content {
@@ -1221,6 +1689,14 @@ header {
     .about {
         font-size: 24px;
         padding: 20px;
+    }
+
+    .houses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .houses-section {
+        padding: 40px 20px;
     }
 
     .testimonials {

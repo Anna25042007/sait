@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "username": "admin",
+      "password": "Admin123!",
+      "role": "admin",
+      "email": "admin@shoreguesthouse.com",
+      "name": "Administrator",
+      "phone": "+30 228 000 001"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "houses": [
+    {
+      "id": "caldera",
+      "name": "Caldera View Suite",
+      "pricePerNight": 95,
+      "image": "images/terrace.svg",
+      "guests": 4,
+      "desc": "Panoramic caldera views, terrace and two bedrooms.",
+      "popularity": 42
+    },
+    {
+      "id": "aegean",
+      "name": "Aegean Blue Cottage",
+      "pricePerNight": 79,
+      "image": "images/house.svg",
+      "guests": 3,
+      "desc": "Cozy cottage by the sea with a private courtyard.",
+      "popularity": 35
+    }
+  ]
+}

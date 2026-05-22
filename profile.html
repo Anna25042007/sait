@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My account — Shore Guesthouse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header id="header">
+        <div class="logo"><a href="index.html">Shore Guesthouse</a></div>
+        <nav class="main-nav">
+            <ul class="nav-header">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#houses">Book</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="sign-in-btn" id="profile-logout">Logout</a>
+    </header>
+
+    <main class="admin-page">
+        <h1>My account</h1>
+        <p id="profile-guard" class="admin-guard" hidden>Please <a href="index.html#authModal">sign in</a> to view your account.</p>
+
+        <section id="profile-content" hidden>
+            <div class="panel-box" style="background:#f9f9fb;border:1px solid #e4e4ea;border-radius:12px;padding:24px;margin-bottom:24px">
+                <h2>Personal details</h2>
+                <p><strong>Name:</strong> <span id="prof-name"></span></p>
+                <p><strong>Email:</strong> <span id="prof-email"></span></p>
+                <p><strong>Username:</strong> <span id="prof-user"></span></p>
+                <p><strong>Phone:</strong> <span id="prof-phone"></span></p>
+            </div>
+
+            <div class="panel-box" style="background:#f9f9fb;border:1px solid #e4e4ea;border-radius:12px;padding:24px;margin-bottom:24px">
+                <h2>Change password</h2>
+                <form id="pw-form">
+                    <div class="form-group">
+                        <label>New password</label>
+                        <input type="password" id="pw-new" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Repeat password</label>
+                        <input type="password" id="pw-new2" required>
+                    </div>
+                    <p id="pw-msg" class="auth-message" hidden></p>
+                    <button type="submit" class="submit-btn">Update password</button>
+                </form>
+            </div>
+
+            <h2>My orders</h2>
+            <div id="profile-orders" class="admin-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__bottom"><p>© 2025 Shore Guesthouse.</p></div>
+    </footer>
+
+    <script src="api.js"></script>
+    <script src="site.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

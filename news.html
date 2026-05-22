@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News — Shore Guesthouse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+    <header id="header">
+        <div class="logo"><a href="index.html">Shore Guesthouse</a></div>
+        <input type="checkbox" id="burger-toggle" class="burger-toggle">
+        <label for="burger-toggle" class="burger-menu" aria-label="Menu"><span></span><span></span><span></span></label>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search...">
+            <button class="search-btn" type="button">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="main-nav">
+            <ul class="nav-header">
+                <li class="nav-item has-submenu">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                    <ul class="submenu">
+                        <li><a href="index.html#Bedrooms">Bedrooms</a></li>
+                        <li><a href="index.html#Terraces">Terraces</a></li>
+                        <li><a href="index.html#Pools">Sea View</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a class="nav-link" href="#">Information</a>
+                    <ul class="submenu">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="index.html#Guest Reviews">Reviews</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="charts.html">Statistics</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#bookNowBtn">Book now</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="cart-open-btn header-cart" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102z"/>
+            </svg>
+            <span class="cart-badge hidden">0</span>
+        </button>
+        <a href="index.html#authModal" class="sign-in-btn" data-open-auth="login">Sign In</a>
+    </header>
+
+    <div id="cartModal" class="modal-overlay-custom cart-modal-wrap">
+        <div class="cart-modal-inner">
+            <button id="cartClose" class="modal-close-btn" type="button">&times;</button>
+            <div id="cart-step-list">
+                <h2>Cart</h2>
+                <div id="cart-items-list" class="cart-items-list"></div>
+                <div class="cart-footer-row"><span>Total:</span><strong id="cart-total-price">€0</strong></div>
+                <button type="button" class="submit-btn" id="cart-submit-btn">Submit order</button>
+            </div>
+            <div id="cart-step-contact" style="display:none;">
+                <h2>Your details</h2>
+                <p id="cart-form-error" class="cart-form-error" role="alert" hidden></p>
+                <div class="form-group"><label for="cart-name">Name</label><input type="text" id="cart-name"></div>
+                <div class="form-group"><label for="cart-phone">Phone</label><input type="tel" id="cart-phone"></div>
+                <div class="form-group"><label for="cart-email">Email</label><input type="email" id="cart-email" placeholder="name@example.com"></div>
+                <button type="button" class="submit-btn" id="cart-confirm-btn">Confirm order</button>
+                <p class="form-footer"><a href="#" id="cart-back-btn">← Back to cart</a></p>
+            </div>
+            <div id="cart-step-success" style="display:none; text-align:center;">
+                <div class="success-icon">✓</div>
+                <h2>Order received!</h2>
+                <p id="cart-success-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <main class="news-page">
+        <h1 class="page-heading">Shore Guesthouse News</h1>
+        <div class="news-layout">
+            <aside class="news-sidebar">
+                <h2>Latest headlines</h2>
+                <ul id="news-sidebar-list"></ul>
+                <button type="button" id="news-more-btn" class="news-more-btn">More</button>
+            </aside>
+            <section class="news-main">
+                <div id="news-article" class="news-article-wrap"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <h2>Shore Guesthouse</h2>
+                <div class="divider"></div>
+                <p>info@shoreguesthouse.com</p>
+                <p>+30 228 123 456</p>
+            </div>
+            <div class="footer__col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="charts.html">Statistics</a></li>
+                    <li><a href="index.html#Guest Reviews">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#" data-footer-modal="gifts">Gifts &amp; promotions</a></li>
+                    <li><a href="#" data-footer-modal="reservations">Reservations</a></li>
+                    <li><a href="#" data-footer-modal="returns">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Social</h4>
+                <div class="footer__socials">
+                    <a href="#" title="Instagram" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>© 2025 Shore Guesthouse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" aria-label="Scroll to top">↑</button>
+    <script src="api.js"></script>
+    <script src="site.js"></script>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="news.js"></script>
+    <script>
+        const scrollBtn = document.getElementById('scrollToTop');
+        if (scrollBtn) {
+            window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 300));
+            scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "news": [
+    { "id": 1, "title": "Early summer 2026 booking is open", "date": "2026-05-20", "time": "09:15", "important": true,
+      "body": "Shore Guesthouse has opened the calendar for June–August 2026. Book either house early and get 10% off." },
+    { "id": 2, "title": "Caldera View Suite terrace refreshed", "date": "2026-05-19", "time": "14:30", "important": false,
+      "body": "We updated the terrace furniture and added a shade sail for comfortable evenings with caldera views." },
+    { "id": 3, "title": "New promo code for subscribers", "date": "2026-05-18", "time": "11:00", "important": true,
+      "body": "Newsletter subscribers receive a personal SHORE-15 code for 15% off the first booking of the season." },
+    { "id": 4, "title": "Aegean Blue Cottage: kitchen upgrade", "date": "2026-05-17", "time": "16:45", "important": false,
+      "body": "The second house now has a fully equipped kitchen including a coffee machine." },
+    { "id": 5, "title": "Holiday stays: special terms", "date": "2026-05-16", "time": "08:20", "important": false,
+      "body": "A minimum stay of 3 nights applies during holidays." },
+    { "id": 6, "title": "Guest reviews for April", "date": "2026-05-15", "time": "19:10", "important": false,
+      "body": "Thank you for the warm reviews! Average rating for April — 4.9 out of 5." },
+    { "id": 7, "title": "Local winery tastings", "date": "2026-05-14", "time": "12:00", "important": false,
+      "body": "Wine tastings at partner wineries in Oia are available — ask us at check-in." },
+    { "id": 8, "title": "Airport transfer", "date": "2026-05-13", "time": "10:30", "important": false,
+      "body": "We arrange transfers from Santorini airport. Mention it in your cart order." }
+  ]
+}
